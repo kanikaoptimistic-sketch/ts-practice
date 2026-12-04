@@ -44,7 +44,6 @@ console.log(getMax([4,9,6]));
 //take a sentence and return how many words it has
 function countWords(sent:string):number
 {
-
   const words:string[]=sent.split(" ");
   return words.length;
 }
