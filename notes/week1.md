@@ -40,6 +40,14 @@ Record<K, V> is an object type whose keys are K and whose values are V. With Rec
 
 10. **Why `!` with noUncheckedIndexedAccess:**TypeScript treats s[i] as string | undefined, because the index might be outside the array. The ! tells TypeScript "I know this index exists". It's safe in two pointers because left and right always stay inside the array. Otherwise, check with if (x !== undefined) instead.
 
+11.Narrowing:typeof narrowing: typeof x === "string" checks the type at runtime, and TypeScript narrows x to string inside that block. Watch out: typeof null and typeof [] are both "object"
+
+12.in and instanceof: "prop" in obj narrows plain objects by checking for a property. obj instanceof Class narrows objects made with new (e.g. Error, Date). instanceof doesn't work with types or interfaces.
+
+13.Discriminated union:A union of object types that share one property (e.g. status or kind) with a different literal value in each. Checking that property narrows to the right type. I'd use it for API responses: { status: "ok"; data } | { status: "error"; message }
+Where would you use a discriminated union in tests?"
+"For API responses that can succeed or fail. With a status field as the discriminant, TypeScript forces me to handle the error case before I access the data, so my test code can't crash on a failed response."
+
 
 
 
