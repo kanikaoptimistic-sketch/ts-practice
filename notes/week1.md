@@ -58,6 +58,8 @@ Where would you use a discriminated union in tests?"
 
 16.Type guard: function isBug(x: unknown): x is Bug checks the shape at runtime and tells TypeScript to narrow x to Bug when it returns true.
 
+17.?? (nullish coalescing): x ?? 0 means "use x, or 0 if x is null or undefined". It's used to start a counter: counts[ch] = (counts[ch] ?? 0) + 1.
+
 
 
 
