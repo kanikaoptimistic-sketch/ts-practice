@@ -44,6 +44,66 @@ function charCountagain(str: string): Record<string, number> {
   console.log(firstUnique(""));          // null
 
 
+  //return the position (index), not the character.
+  //if there's no unique character, return -1 instead of null.
+  function firstUniqChar(s: string): number {
+    const counts = charCount(s);
+    for (let i = 0; i < s.length; i++) {
+      if (counts[s[i]!] === 1) {     // the character at position i
+        return i;                // the position, not the character
+      }
+    }
+    return -1;
+  }
+  
+  console.log(firstUniqChar("leetcode"));      // 0
+  console.log(firstUniqChar("loveleetcode"));  // 2
+  console.log(firstUniqChar("aabb"));          // -1
+
+
+
+//take an array of unknown JSON objects, keep the valid bugs, and print each invalid one with the reason it was rejected
+//I wrote a validator for incoming test data: each record is checked against rules in order, and invalid ones are logged with the exact reason, so bad data fails fast with a clear message instead of breaking a test later.
+type Severity = "critical" | "major" | "minor";
+type Bug = { id: string; severity: Severity };
+
+const SEVERITIES = ["critical", "major", "minor"];
+
+function getInvalidReason(x: unknown): string | null {
+  if (typeof x !== "object" || x === null) return "not an object";
+  if (!("id" in x)) return "missing id";
+  if (typeof x.id !== "string") return "id must be a string";
+  if (!("severity" in x)) return "missing severity";
+  if(typeof x.severity!=="string") return "severity must be a string";
+  if (!SEVERITIES.includes(x.severity)) return `severity "${x.severity}" is not allowed`;
+  return null;   // no problems found: valid
+}
+
+const input: unknown[] = [
+  { id: "BUG-1", severity: "critical" },
+  { id: "BUG-2", severity: "blocker" },
+  { severity: "major" },
+  { id: 42, severity: "minor" },
+  "not a bug",
+  null,
+  { id: "BUG-3", severity: "minor" },
+  { id: "BUG-4" },                    
+{ id: "BUG-5", severity: 99 },       
+];
+
+const validBugs: Bug[] = [];
+
+for (const item of input) {
+  const reason = getInvalidReason(item);
+  if (reason === null) {
+    validBugs.push(item as Bug);
+  } else {
+    console.log("Rejected:", JSON.stringify(item), "→", reason);
+  }
+}
+
+console.log(`Valid bugs: ${validBugs.length}`, validBugs);
+
 
   
   
