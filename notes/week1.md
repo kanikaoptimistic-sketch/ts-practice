@@ -60,6 +60,16 @@ Where would you use a discriminated union in tests?"
 
 17.?? (nullish coalescing): x ?? 0 means "use x, or 0 if x is null or undefined". It's used to start a counter: counts[ch] = (counts[ch] ?? 0) + 1.
 
+18:fn vs fn(): without brackets you refer to the function. With brackets, you call it. If the output shows [Function: ...], you forgot the ().
+
+19.every on an empty array returns true, because there's nothing to fail. In a test, that means an API returning no data would pass an 'every item is valid' assertion. So I always assert the list isn't empty before using every
+every on an empty array is true. In tests, assert length > 0 first, or an empty API response passes silently (a false positive).
+
+20.reduce is powerful but harder to read than a for loop. Many senior engineers prefer a plain loop for complex logic. It's fine to say:
+"I'd use reduce for simple totals; for anything complex, a for loop is clearer for the next person reading it.
+
+21.reduce for min/max: the start value matters. Use 0 for max of positives, and Infinity for min, never a magic number like 500.
+
 
 
 
