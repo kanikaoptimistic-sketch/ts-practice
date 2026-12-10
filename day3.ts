@@ -180,6 +180,147 @@ console.log(nameZtoA.map(u => u.name));
 // [ 'Sara', 'Riya', 'Kanika', 'Aman' ]
 
 
+//Destructuring
+//From users[2]! (Aman), destructure id and email and print them
+const { id, email } = users[2]!;
+console.log(id, email);   // 3 aman@test.com
+
+
+//Destructure name renamed to fullName from users[1]! and print it. Expected: Riya
+const{name:fullName}=users[1]!;
+console.log(fullName);
+
+//Use array destructuring to get the first and last user's names. Hint: const [firstUser] = users; and users[users.length - 1] for the last.
+const { name: firstUserName } = users[0]!;
+const { name: lastUserName } = users[users.length - 1]!;
+console.log(firstUserName, lastUserName);   // Kanika Sara
+
+
+function isAdult({ age }: User): boolean {
+  return age >= 18;
+}
+console.log(isAdult(users[0]!));   // true (Kanika, 34)
+
+
+function describeUser({name,age}: User): string {
+  return `${name} is ${age}`;
+}
+console.log(describeUser(users[0]!));
+
+
+//set
+//Set: a collection of unique values
+//A Set automatically removes duplicates:
+const severities = new Set(["critical", "major", "critical", "minor", "major"]);
+console.log(severities);        // Set(3) { 'critical', 'major', 'minor' }
+console.log(severities.size);   // 3 (Set uses .size, not .length)
+
+severities.has("major");      // true: is this value in the set? (very fast)
+severities.add("trivial");    // add a value (ignored if it's already there)
+severities.delete("minor");   // remove a value
+
+const severities1 = new Set(["critical", "major", "critical", "minor", "major"]);
+console.log(severities1);        // Set(3) { 'critical', 'major', 'minor' }
+console.log(severities1.size);   // 3 (Set uses .size, not .length)
+
+//The classic one-liner: remove duplicates from an array:
+const idss = [1, 2, 2, 3, 3, 3];
+const uniqueIds = [...new Set(idss)];
+console.log(uniqueIds);   // [ 1, 2, 3 ]
+
+
+//Where you'll use it in QA: "check the API returned no duplicate IDs"
+const allIds = users.map(u => u.id);
+const hasDuplicates = new Set(allIds).size !== allIds.length;
+console.log(hasDuplicates);   // false
+
+
+const userById = new Map<number, string>();
+userById.set(1, "Kanika");
+userById.set(2, "Riya");
+
+console.log(userById.get(1));    // Kanika
+console.log(userById.has(3));    // false
+console.log(userById.size);      // 2
+
+
+const emailById = new Map(users.map(u => [u.id, u.email]));
+console.log(emailById.get(3));   // aman@test.com
+
+//uniqueAges: given const ages = [34, 28, 34, 41, 28, 25];, use a Set to get the unique ages as an array. Expected: [34, 28, 41, 25]
+const ages=[34, 28, 34, 41, 28, 25];
+const uniqueAges=[...new Set(ages)];
+console.log(uniqueAges);
+
+//hasDuplicateEmail: write a one-liner that returns true if users has any duplicate email. Expected: false. Then add a 5th user with kanika@test.com and check that it becomes true
+function hasDuplicateEmail(list: User[]): boolean {
+  const emails = list.map(u => u.email);
+  return new Set(emails).size !== emails.length;
+}
+
+console.log(hasDuplicateEmail(users));   // false
+
+const usersWithDupe = [...users, { id: 5, name: "Test", email: "kanika@test.com", age: 30, active: true }];
+console.log(hasDuplicateEmail(usersWithDupe));   // true
+
+
+//nameById: build a Map from users where the key is id and the value is name. Then print nameById.get(4). Expected: Sara
+const nameById = new Map<number, string>();   // empty Map: keys are numbers, values are strings
+
+for (const user of users) {
+  nameById.set(user.id, user.name);           // add one pair: id → name
+}
+
+console.log(nameById.get(4));   // Sara
+
+
+//write same thing using map
+const nameByIdUsingMap = new Map(users.map(u => [u.id, u.name]));
+console.log(nameByIdUsingMap.get(4));   // Sara
+console.log(nameByIdUsingMap.get(99) ?? "Not found");   // Not found
+
+
+//Generating unique test users is a real need, because each test needs a fresh email so they don't clash:
+function makeUserFactory(prefix: string) {
+  let id = 0;
+  return () => {
+    id++;
+    return { id, email: `${prefix}${id}@test.com` };
+  };
+}
+
+const newTestUser = makeUserFactory("qa_user_");
+console.log(newTestUser());   // { id: 1, email: 'qa_user_1@test.com' }
+console.log(newTestUser());   // { id: 2, email: 'qa_user_2@test.com' }
+
+
+//Write makeRetryTracker(maxAttempts: number). It returns a function that, each time it's called
+function makeRetryTracker(maxAttempts: number): () => string {
+  let attempts = 0;                       // private, remembered between calls
+
+  return function () {                    // return a FUNCTION
+    attempts++;                           // 1. count this attempt
+    if (attempts > maxAttempts) {              // 2. over the limit?
+      return "No attempts left";
+    }
+    return `Attempt ${attempts} of ${maxAttempts}`;   // 3. build the message INSIDE
+  };
+}
+
+const tryLogin = makeRetryTracker(3);
+console.log(tryLogin());   // Attempt 1 of 3
+console.log(tryLogin());   // Attempt 2 of 3
+console.log(tryLogin());   // Attempt 3 of 3
+console.log(tryLogin());   // No attempts left
+
+
+
+
+
+
+
+
+
 
 
 

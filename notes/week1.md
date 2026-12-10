@@ -70,6 +70,13 @@ every on an empty array is true. In tests, assert length > 0 first, or an empty 
 
 21.reduce for min/max: the start value matters. Use 0 for max of positives, and Infinity for min, never a magic number like 500.
 
+22.Destructuring: const { name, age } = user pulls properties into variables (names must match). Rename with { name: userName }, and add a default with { role = "viewer" }. Arrays go by position: const [first] = arr. In parameters, function f({ age }: User) is the same pattern as Playwright's async ({ page }) =>
+
+
+23.Set and Map: new Set(arr) removes duplicates, and .size, .has(), .add() work on it. To check for duplicates: new Set(arr).size !== arr.length. new Map() is a key → value lookup with .set(), .get(), .has(), and .get() returns undefined if the key is missing
+
+24."A closure is a function that remembers the variables from the scope where it was created, even after that outer function has returned. I've used it for things like a test-data factory that keeps a private counter, so every call generates a unique email, without exposing the counter to the rest of the code.
+
 
 
 
