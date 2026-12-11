@@ -77,6 +77,16 @@ every on an empty array is true. In tests, assert length > 0 first, or an empty 
 
 24."A closure is a function that remembers the variables from the scope where it was created, even after that outer function has returned. I've used it for things like a test-data factory that keeps a private counter, so every call generates a unique email, without exposing the counter to the rest of the code.
 
+25:Class basics: class Bug (PascalCase) is the blueprint, and const bug = new Bug(...) (camelCase) is an instance. The constructor runs on new, and this means "this particular object". Methods are functions that belong to the class
+
+26.Inside a class, always use this, never an outside variable name. A function with a return type must return on every path; return condition; handles both cases at once
+
+27.Inheritance: class LoginPage extends BasePage reuses BasePage's methods. super(...) calls the parent's constructor (first, before this). override replaces a parent method, and super.method() calls the parent's version inside it. protected is visible to child classes but not outside.
+
+28.Abstract class vs interface: an abstract class can't be created with new. Its abstract members must be written by each child, and normal methods are shared (extends, only one parent). An interface is only a contract with no code (implements, a class can implement many).
+
+29.Polymorphism: the same method call (execute()) behaves differently depending on which child class the object is
+
 
 
 
