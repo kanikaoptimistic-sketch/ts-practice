@@ -87,6 +87,8 @@ every on an empty array is true. In tests, assert length > 0 first, or an empty 
 
 29.Polymorphism: the same method call (execute()) behaves differently depending on which child class the object is
 
+30.Composition vs inheritance: "is a" → extends (shared base behaviour); "has a" → a component as a property (this.header = new HeaderComponent(page)). Prefer composition to avoid deep inheritance chains
+
 
 
 
