@@ -89,6 +89,10 @@ every on an empty array is true. In tests, assert length > 0 first, or an empty 
 
 30.Composition vs inheritance: "is a" → extends (shared base behaviour); "has a" → a component as a property (this.header = new HeaderComponent(page)). Prefer composition to avoid deep inheritance chains
 
+31:Generics: function first<T>(arr: T[]): T | undefined has <T> as a type placeholder that TypeScript fills in from what you pass. It's one function for any type, and it keeps type safety, unlike any
+
+32.Utility types: Partial<T> makes everything optional (PATCH bodies, test-data overrides like makeUser({ age: 45 })). Omit<T, "id"> is everything except id (POST bodies). Pick<T, "a" | "b"> is only those fields.
+
 
 
 
