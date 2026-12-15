@@ -94,6 +94,34 @@ every on an empty array is true. In tests, assert length > 0 first, or an empty 
 32.Utility types: Partial<T> makes everything optional (PATCH bodies, test-data overrides like makeUser({ age: 45 })). Omit<T, "id"> is everything except id (POST bodies). Pick<T, "a" | "b"> is only those fields.
 
 
+33.Generics let me write one function or class that works with any type, while keeping full type safety. I write a type placeholder like <T>, and TypeScript fills it in from how it's used.
+
+For example, I built a generic DataFactory<T> for test data. The same class creates users and bookings: new DataFactory<User>(...) and new DataFactory<Booking>(...). It also uses Partial<T>, so overrides can only use fields that really exist on that type.
+
+It's better than any, because any switches off type checking, while a generic keeps every result properly typed."
+
+The three parts that make it strong:
+
+What: one piece of code for any type, still type-safe.
+Example: your own DataFactory<T>.
+Contrast: why not just use any?
+
+
+34.Pick Vs Omit Vs Partial:
+"All three build a new type from an existing one.
+Partial<T> makes every field optional. I use it for PATCH request bodies, and for test-data overrides like factory.build({ active: false }).
+Pick<T, 'a' | 'b'> keeps only the fields I list, which is useful for small payloads like login data with just email and password.
+Omit<T, 'id'> keeps everything except the fields I list. I use it for POST bodies, because the server generates the id.
+The benefit is that if the main type changes, all these derived types update automatically."
+
+The QA examples are what make it stand out: Partial → PATCH and overrides, Pick → small payloads, Omit → POST without an id. They show you've used them, not just memorised them.
+
+
+35."keyof gives the union of a type's property names, so keyof User is 'id' | 'name' | 'email'. In my helper pluck<T, K extends keyof T>(items, key), the key must be a real property. If I write pluck(users, 'phone') and User has no phone, TypeScript shows an error before the test runs, instead of silently returning undefined. And if a field is renamed in the model, every test using the old name turns red immediately, so I catch it at compile time, not as a flaky failure in CI."
+
+The two key points: errors are caught before running, not as silent undefineds, and renames are caught everywhere at once.
+
+
 
 
 
