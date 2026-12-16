@@ -122,6 +122,15 @@ The QA examples are what make it stand out: Partial → PATCH and overrides, Pic
 The two key points: errors are caught before running, not as silent undefineds, and renames are caught everywhere at once.
 
 
+36.Async: a promise is pending → fulfilled or rejected. await pauses inside an async function until the promise is done. try/catch handles rejections, and finally always runs (cleanup). In Playwright, every action needs await, or steps run out of order and tests become flaky
+
+
+37.Parallel promises: Promise.all([...]) runs them together and fails if any one fails (use it when you need all of them). Promise.allSettled([...]) never rejects and reports each result's status (use it for a report of successes and failures)
+
+
+38.fetch and HTTP errors: fetch only rejects on network failure. A 404 or 500 still resolves, so always check res.ok or res.status. With allSettled, r.status is "fulfilled"/"rejected" (the promise), and r.value.status is the HTTP code.
+
+
 
 
 
