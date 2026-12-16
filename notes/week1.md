@@ -131,6 +131,9 @@ The two key points: errors are caught before running, not as silent undefineds, 
 38.fetch and HTTP errors: fetch only rejects on network failure. A 404 or 500 still resolves, so always check res.ok or res.status. With allSettled, r.status is "fulfilled"/"rejected" (the promise), and r.value.status is the HTTP code.
 
 
+39.event loop: single-threaded, slow tasks handed off, callbacks queued, run when free (A D C B). all vs allSettled: everything must succeed vs a report of each. await: keeps steps in order; without it, tests are flaky or pass falsely; the no-floating-promises lint rule catches it
+
+
 
 
 
