@@ -137,6 +137,10 @@ The two key points: errors are caught before running, not as silent undefineds, 
 
 41.A fast-forward merge happens when the target branch has no new commits, so Git just moves the pointer forward. If both branches have new commits, Git creates a merge commit, and if they changed the same lines, I get a conflict." That links straight to Part 3
 
+42.A conflict happens when two branches change the same lines. Git marks both versions in the file. I talk to the developer if needed, decide the correct final code, remove the markers, then git add and git commit to complete the merge. Before pushing, I run the tests to make sure nothing broke.
+
+43.git reset moves the branch back and removes commits from history, so I use it only for local commits I haven't pushed. git revert creates a new commit that undoes an earlier one without rewriting history, so it's safe on shared branches like main. Teammates just pull the revert commit.
+
 
 
 
