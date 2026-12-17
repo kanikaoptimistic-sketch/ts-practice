@@ -135,6 +135,8 @@ The two key points: errors are caught before running, not as silent undefineds, 
 
 40.git merge combines another branch into my current branch, all locally. git pull is git fetch plus git merge: it downloads the latest commits from the remote and merges them into my current branch. I pull before starting work so I'm building on my teammates' latest code."
 
+41.A fast-forward merge happens when the target branch has no new commits, so Git just moves the pointer forward. If both branches have new commits, Git creates a merge commit, and if they changed the same lines, I get a conflict." That links straight to Part 3
+
 
 
 
