@@ -133,6 +133,8 @@ The two key points: errors are caught before running, not as silent undefineds, 
 
 39.event loop: single-threaded, slow tasks handed off, callbacks queued, run when free (A D C B). all vs allSettled: everything must succeed vs a report of each. await: keeps steps in order; without it, tests are flaky or pass falsely; the no-floating-promises lint rule catches it
 
+40.git merge combines another branch into my current branch, all locally. git pull is git fetch plus git merge: it downloads the latest commits from the remote and merges them into my current branch. I pull before starting work so I'm building on my teammates' latest code."
+
 
 
 
